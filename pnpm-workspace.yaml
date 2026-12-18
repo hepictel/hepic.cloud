@@ -1,2 +1,12 @@
+# pnpm 10.15+ / 11 / 12 apply overrides from this file.
+# The npm-style "overrides" field in package.json is ignored by pnpm.
+#
+# glob 10.5.0 depends on minimatch ^9 and reads mm.set entries as
+# {_src, _glob}. minimatch 11 (the first line patched for
+# GHSA-g3hv-75wg-m249) emits {pattern, options}, so a scoped
+# glob@10>minimatch override silently breaks glob matching.
+# glob 14.0.6 is the lowest 14.x that depends on minimatch ^11 and
+# is itself patched for the glob advisories. Its only consumer is
+# sucrase's CLI, which rspress build does not invoke.
 overrides:
-  glob@10>minimatch: ^11.0.1
+  glob: 14.0.6
