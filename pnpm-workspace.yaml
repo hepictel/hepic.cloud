@@ -1,0 +1,4 @@
+overrides:
+  tailwindcss>sucrase: ^3.35.1
+  fast-uri@3: ^3.1.9
+  refractor@3>prismjs: ^1.30.0
