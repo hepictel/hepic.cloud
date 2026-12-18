@@ -1,12 +1,21 @@
 # pnpm 10.15+ / 11 / 12 apply overrides from this file.
 # The npm-style "overrides" field in package.json is ignored by pnpm.
 #
+# tailwindcss>sucrase ^3.35.1: sucrase 3.35.1 uses tinyglobby instead of
+# glob 10, so glob and minimatch leave the tree (GHSA-c6wh-w8c3-cv3g,
+# GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4).
+# fast-uri@3 ^3.1.9 and refractor@3>prismjs ^1.30.0 patch the remaining
+# fast-uri and prismjs advisories.
+#
 # glob 10.5.0 depends on minimatch ^9 and reads mm.set entries as
 # {_src, _glob}. minimatch 11 (the first line patched for
 # GHSA-g3hv-75wg-m249) emits {pattern, options}, so a scoped
 # glob@10>minimatch override silently breaks glob matching.
 # glob 14.0.6 is the lowest 14.x that depends on minimatch ^11 and
-# is itself patched for the glob advisories. Its only consumer is
-# sucrase's CLI, which rspress build does not invoke.
+# is itself patched for the glob advisories. It is kept as a pin if
+# glob re-enters the tree; sucrase's CLI is the previous consumer.
 overrides:
+  tailwindcss>sucrase: ^3.35.1
+  fast-uri@3: ^3.1.9
+  refractor@3>prismjs: ^1.30.0
   glob: 14.0.6
