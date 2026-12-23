@@ -14,8 +14,20 @@
 # glob 14.0.6 is the lowest 14.x that depends on minimatch ^11 and
 # is itself patched for the glob advisories. It is kept as a pin if
 # glob re-enters the tree; sucrase's CLI is the previous consumer.
+#
+# htmlparser2@8>domutils 4.1.0: GHSA-qx47-vpjg-465w (quadratic-time
+# find()/findAll() on deeply nested documents) affects domutils
+# >= 3.1.0 and is patched only in 4.1.0; no 3.x is patched. The
+# vulnerable 3.1.0 reaches the tree as html-to-text@9.0.5 >
+# htmlparser2@8.0.2 > domutils. Rspress uses html-to-text on the Node
+# side only, where that chain is ESM end to end, so the ESM-only
+# domutils 4.1.0 (engines: node >= 20.19) loads fine; htmlparser2 8
+# imports only getFeed() from domutils, which 4.1.0 still exports.
+# htmlparser2 6 (under htmr, browser bundle) keeps domutils 2.8.0,
+# which GHSA-qx47-vpjg-465w does not affect (range starts at 3.1.0).
 overrides:
   tailwindcss>sucrase: ^3.35.1
   fast-uri@3: ^3.1.9
   refractor@3>prismjs: ^1.30.0
   glob: 14.0.6
+  htmlparser2@8>domutils: 4.1.0
